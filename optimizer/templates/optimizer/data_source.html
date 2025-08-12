@@ -1,0 +1,65 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Source</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif; padding: 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+    th { background: #f9fafb; position: sticky; top: 0; }
+    tr:nth-child(even) { background: #fcfcfd; }
+    code { background: #f3f4f6; padding: 2px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Raw Data</h1>
+  <p>Showing rows from <code>data/customer-requests-testingLondon36.csv</code>. You can override via <code>?file=your-file.csv</code>.</p>
+  <div style="overflow:auto; max-height: 75vh;">
+    <table>
+      <thead>
+        <tr>
+          <th>pickup_company_name</th>
+          <th>pickup_address_line_1</th>
+          <th>pickup_city</th>
+          <th>pickup_postcode</th>
+          <th>pickup_lat</th>
+          <th>pickup_lng</th>
+          <th>pickup_time_from</th>
+          <th>pickup_time_to</th>
+          <th>dropoff_company_name</th>
+          <th>dropoff_address_line_1</th>
+          <th>dropoff_city</th>
+          <th>dropoff_postcode</th>
+          <th>dropoff_lat</th>
+          <th>dropoff_lng</th>
+          <th>dropoff_time_from</th>
+          <th>dropoff_time_to</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r.pickup_company_name }}</td>
+          <td>{{ r.pickup_address_line_1 }}</td>
+          <td>{{ r.pickup_city }}</td>
+          <td>{{ r.pickup_postcode }}</td>
+          <td>{{ r.pickup_lat }}</td>
+          <td>{{ r.pickup_lng }}</td>
+          <td>{{ r.pickup_time_from }}</td>
+          <td>{{ r.pickup_time_to }}</td>
+          <td>{{ r.dropoff_company_name }}</td>
+          <td>{{ r.dropoff_address_line_1 }}</td>
+          <td>{{ r.dropoff_city }}</td>
+          <td>{{ r.dropoff_postcode }}</td>
+          <td>{{ r.dropoff_lat }}</td>
+          <td>{{ r.dropoff_lng }}</td>
+          <td>{{ r.dropoff_time_from }}</td>
+          <td>{{ r.dropoff_time_to }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
